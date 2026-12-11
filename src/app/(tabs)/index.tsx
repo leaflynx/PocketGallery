@@ -26,14 +26,15 @@ export default function SearchScreen() {
         {state.query && !state.loading && !state.error && <Feedback text={`${state.total} results for “${state.query}”`} />}
         {state.notice && <Feedback text={state.notice} />}
         {state.loading && <Feedback text="Searching the museum…" />}
-        {state.error && <><Feedback text={state.error} error />
+        {state.error && state.items.length === 0 && <><Feedback text={state.error} error />
           <ActionButton label="Try search again" onPress={state.retry} /></>}
         {!state.loading && !state.error && state.query && state.total === 0 &&
           <Feedback text="No artworks found. Try another word." />}
       </View>}
       ListFooterComponent={<View style={{ paddingBottom: 18 }}>
         {state.loadingMore && <Feedback text="Loading more artworks…" />}
-        {state.error && state.items.length > 0 && <ActionButton label="Try loading more" onPress={state.loadMore} />}
+        {state.error && state.items.length > 0 && <><Feedback text={state.error} error />
+          <ActionButton label="Try loading more" onPress={state.loadMore} /></>}
         {state.hasMore && !state.loadingMore && !state.error &&
           <ActionButton label="Load more artworks" onPress={state.loadMore} />}
       </View>} />

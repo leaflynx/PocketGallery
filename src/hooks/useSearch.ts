@@ -36,6 +36,7 @@ export function useSearch() {
       if (sequence !== serial.current) return;
       setTotal(page.total);
       count.current += page.items.length;
+      if (more && page.items.length === 0) setTotal(count.current);
       setItems(previous => more ? [...previous, ...page.items] : page.items);
     } catch (e) {
       if (sequence !== serial.current || signalController.signal.aborted) return;
