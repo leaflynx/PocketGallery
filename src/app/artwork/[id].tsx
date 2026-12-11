@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { Image, ScrollView, Text, View } from 'react-native';
 import { ActionButton, Feedback } from '../../components/Controls';
 import { useArtwork } from '../../hooks/useArtwork';
@@ -9,16 +10,17 @@ export default function DetailScreen() {
   const artworkId = Number(id);
   const { art, saved, loading, busy, message, error, toggle, retry } = useArtwork(artworkId);
   const { colors } = useSettings();
+  const [imageFailed, setImageFailed] = useState(false);
   return <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: 18, paddingBottom: 42 }}>
     {loading && <Feedback text="Opening artwork…" />}
     {error && <><Feedback text={error} error />
       <ActionButton label="Try again" onPress={retry} /></>}
     {art && <>
-      {(saved?.localImage || art.imageUrl) ? <Image source={{ uri: saved?.localImage || art.imageUrl || '' }}
+      {(saved?.localImage || art.imageUrl) && !imageFailed ? <Image source={{ uri: saved?.localImage || art.imageUrl || '' }}
         accessibilityLabel={`Picture of ${art.title}${art.creator ? ', by ' + art.creator : ''}`}
-        onError={() => { /* Keep the title and facts available if the image cannot load. */ }}
+        onError={() => setImageFailed(true)}
         resizeMode="contain" style={{ width: '100%', aspectRatio: art.aspectRatio || 1.2,
-          maxHeight: 460, backgroundColor: colors.surface }} /> : <Feedback text="Picture unavailable." />}
+          maxHeight: 460, backgroundColor: colors.surface }} /> : <Feedback text="Picture unavailable. The artwork facts are still here." />}
       <Text style={{ color: colors.text, fontSize: 28, fontWeight: '700', marginTop: 16 }}>{art.title}</Text>
       {art.creator && <Text style={{ color: colors.text, fontSize: 20, marginTop: 8 }}>{art.creator}</Text>}
       {art.date && <Text style={{ color: colors.muted, fontSize: 18, marginTop: 8 }}>{art.date}</Text>}
