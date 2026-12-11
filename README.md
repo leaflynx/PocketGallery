@@ -11,7 +11,7 @@ npm install
 npx expo start
 ```
 
-Open the QR code in Expo Go on a compatible Android/iOS phone, or use an Android emulator. Search for `cat`, open a work, and tap **Save artwork for offline viewing** while connected. The Saved tab opens the stored facts and downloaded picture without a connection. The app has not been tested on a physical phone for this coursework because the available phone's USB port is broken.
+Open the QR code in Expo Go on a compatible phone, or use an Android emulator. If a local QR times out in WSL, use `npx expo start --tunnel ngrok`. On a physical iPhone, sign in to Expo Go and the CLI with the same account (`npx expo login`). Search for `cat`, open a work, and tap **Save artwork for offline viewing** while connected. The Saved tab should show the saved facts and downloaded picture. The phone's USB data port is broken, so the iPhone test used a Wi-Fi/tunnel connection instead.
 
 ## Features
 
@@ -39,7 +39,7 @@ node --experimental-strip-types --test tests/museum.test.mjs
 npx expo export --platform android --output-dir ./dist
 ```
 
-The API tests include a live museum request, so they require a network connection. An Android bundle and static tests are not a substitute for checking native SQLite/file storage, offline mode, screen reader or large system fonts on a device. These still need hands-on testing before submission. `dist` is ignored by Git.
+The API tests include a live museum request, so they require a network connection. On 11 December 2026 an iPhone Expo Go check showed search results, artwork detail, two saved works, the high-contrast theme and the full-screen action (reported in the coursework report). Screenshots are in the coursework report folder, not this public repository. An initial Saved check used airplane mode, but the screenshot still shows Wi-Fi enabled; a fully disconnected offline test remains. VoiceOver, largest fonts, restart persistence and all error states were not checked. An Android bundle and static tests are not a substitute for Android device testing. `dist` is ignored by Git.
 
 ## Known limits
 
