@@ -39,7 +39,7 @@ node --experimental-strip-types --test tests/museum.test.mjs
 npx expo export --platform android --output-dir ./dist
 ```
 
-The API tests include a live museum request, so they require a network connection. On 11 December 2026 an iPhone Expo Go check showed search results, artwork detail, two saved works, the high-contrast theme and the full-screen action (reported in the coursework report). Screenshots are in the coursework report folder, not this public repository. An initial Saved check used airplane mode while Wi-Fi remained enabled. A follow-up iPhone screenshot shows two Saved images with airplane mode on and no Wi-Fi indicator, while the app stayed open. VoiceOver, largest fonts, restart persistence and all error states were not checked. An Android bundle and static tests are not a substitute for Android device testing. `dist` is ignored by Git.
+The API tests include a live museum request, so they require a network connection. On 11 December 2026 an iPhone Expo Go check showed search results, artwork detail, two saved works, the high-contrast theme and the full-screen action. Screenshots are in the coursework report folder, not this public repository. An initial Saved check used airplane mode while Wi-Fi remained enabled. A follow-up iPhone screenshot shows two Saved images with airplane mode on and no Wi-Fi indicator, while the app stayed open. VoiceOver, largest fonts, restart persistence and all error states were not checked. An Android bundle and static tests are not a substitute for Android device testing. `dist` is ignored by Git.
 
 ## Known limits
 
